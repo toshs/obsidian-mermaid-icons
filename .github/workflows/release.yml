@@ -38,8 +38,17 @@ jobs:
         run: |
           tag="${GITHUB_REF#refs/tags/}"
 
-          gh release create "$tag" \
-            --title="$tag" \
-            --generate-notes \
-            --draft \
-            dist/* "${{ steps.package.outputs.zip_name }}"
+          if gh release view "$tag" > /dev/null 2>&1; then
+            # A release for this tag already exists (e.g. published from the
+            # GitHub web UI, which also creates the tag). Attach the assets
+            # to it instead of creating a duplicate draft release.
+            gh release upload "$tag" \
+              --clobber \
+              dist/* "${{ steps.package.outputs.zip_name }}"
+          else
+            gh release create "$tag" \
+              --title="$tag" \
+              --generate-notes \
+              --draft \
+              dist/* "${{ steps.package.outputs.zip_name }}"
+          fi
