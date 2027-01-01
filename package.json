@@ -29,7 +29,9 @@
     "build": "pnpm run license && vite build",
     "dev": "vite build --watch",
     "lint": "eslint .",
-    "format": "prettier --write src/**/*.ts"
+    "format": "prettier --write src/**/*.ts",
+    "typecheck": "tsc --noEmit --skipLibCheck",
+    "bump-version": "node scripts/bump-version.mjs"
   },
   "pnpm": {
     "onlyBuiltDependencies": [

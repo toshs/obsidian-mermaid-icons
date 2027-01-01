@@ -110,6 +110,10 @@ This plugin enables icons in Mermaid diagrams within Obsidian by 2 ways:
 
 2.  **Adding Custom Icons:** To support additional icon sets (like brand logos), the plugin uses the Mermaid API to register new icon packs. This allows you to use them with a custom prefix (e.g., `logos:icon-name`) just like you would with the built-in Font Awesome icons.
 
+## Contributing
+
+Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for the development setup, checks to run, and how to add a new icon set.
+
 ## License
 
 This project itself is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
